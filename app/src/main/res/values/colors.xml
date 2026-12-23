@@ -1,0 +1,46 @@
+<resources>
+    <!-- Brand Galaxy AI gradient colors -->
+    <color name="ai_blue">#3B82F6</color>
+    <color name="ai_violet">#7C5CFF</color>
+    <color name="ai_cyan">#06B6D4</color>
+    <color name="ai_soft_tint">#1A3B82F6</color>
+    <color name="ai_border">#526F8CFF</color>
+
+    <!-- One UI Light Surfaces -->
+    <color name="bg_screen">#F2F4F8</color>
+    <color name="bg_card">#FFFFFF</color>
+    <color name="bg_card_elevated">#EDF1F8</color>
+    <color name="bg_chip">#EAF0FC</color>
+    <color name="bg_pill_nav">#F7F9FC</color>
+    <color name="stroke_subtle">#1A111827</color>
+
+    <!-- Text -->
+    <color name="text_primary">#111827</color>
+    <color name="text_secondary">#5B6472</color>
+    <color name="text_tertiary">#7D8796</color>
+    <color name="text_on_accent">#FFFFFF</color>
+
+    <!-- Widget Adaptive Light -->
+    <color name="widget_bg">#EFF5F8FF</color>
+    <color name="widget_bg_inner">#E6FFFFFF</color>
+    <color name="widget_chip_bg">#183B82F6</color>
+    <color name="widget_chip_text">#1D4ED8</color>
+    <color name="widget_stroke">#4D6D8CFF</color>
+    <color name="widget_text_primary">#0F172A</color>
+    <color name="widget_text_secondary">#475569</color>
+
+    <!-- Category Accent Colors -->
+    <color name="cat_calendar">#2563EB</color>
+    <color name="cat_maps">#059669</color>
+    <color name="cat_phone">#7C3AED</color>
+    <color name="cat_email">#0891B2</color>
+    <color name="cat_link">#4F46E5</color>
+    <color name="cat_code">#D97706</color>
+    <color name="cat_personal">#DB2777</color>
+    <color name="status_ok">#10B981</color>
+    <color name="status_warn">#F59E0B</color>
+    <color name="scrim_dim">#80000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+    <color name="transparent">#00000000</color>
+</resources>

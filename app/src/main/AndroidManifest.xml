@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- SIN permiso de INTERNET: 100% procesamiento local y privado en el dispositivo -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.INSERT" />
+            <data android:mimeType="vnd.android.cursor.dir/event" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="geo" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+            <data android:scheme="tel" />
+        </intent>
+        <package android:name="com.whatsapp" />
+        <package android:name="com.whatsapp.w4b" />
+    </queries>
+
+    <application
+        android:name=".NowNudgeApp"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.NowNudge"
+        tools:targetApi="35">
+
+        <!-- App principal estilo Samsung One UI -->
+        <activity
+            android:name=".ui.MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Panel inferior contextual: Selección de texto (PROCESS_TEXT) y Compartir (SEND) -->
+        <activity
+            android:name=".ui.QuickNudgeActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTop"
+            android:theme="@style/Theme.NowNudge.Translucent"
+            android:label="@string/process_text_label">
+            <intent-filter>
+                <action android:name="android.intent.action.PROCESS_TEXT" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <!-- Actividad invisible ligera para leer el portapapeles en Android 10–15+ -->
+        <activity
+            android:name=".ui.ClipboardScanActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.NowNudge.Transparent" />
+
+        <!-- Receptor para acciones de un toque del widget -->
+        <receiver
+            android:name=".widget.NudgeActionReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.antigravity.nownudge.ACTION_PREV" />
+                <action android:name="com.antigravity.nownudge.ACTION_NEXT" />
+                <action android:name="com.antigravity.nownudge.ACTION_COPY_DATA" />
+                <action android:name="com.antigravity.nownudge.ACTION_COPY_TEXT" />
+                <action android:name="com.antigravity.nownudge.ACTION_DISMISS" />
+                <action android:name="com.antigravity.nownudge.ACTION_REFRESH_ALL" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Widget Now Nudge Card (4x2 redimensionable) -->
+        <receiver
+            android:name=".widget.NowNudgeCardWidget"
+            android:exported="true"
+            android:label="@string/widget_card_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_now_nudge_card_info" />
+        </receiver>
+
+        <!-- Widget Now Nudge Pill (4x1 compacto) -->
+        <receiver
+            android:name=".widget.NowNudgePillWidget"
+            android:exported="true"
+            android:label="@string/widget_pill_label">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_now_nudge_pill_info" />
+        </receiver>
+
+        <!-- Listener opcional de notificaciones para sugerencias automáticas en vivo -->
+        <service
+            android:name=".service.NudgeNotificationListener"
+            android:exported="true"
+            android:label="@string/notification_listener_label"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Píldora flotante opcional sobre otras apps -->
+        <service
+            android:name=".service.FloatingNudgeService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Contextual suggestion floating pill widget enabled explicitly by the user" />
+        </service>
+
+        <!-- Mosaico en Ajustes Rápidos -->
+        <service
+            android:name=".service.NudgeTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_sparkle_mono"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+
+    </application>
+</manifest>

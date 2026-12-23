@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">Now Nudge</string>
+    <string name="process_text_label">Now Nudge</string>
+    <string name="widget_card_label">Now Nudge (Tarjeta)</string>
+    <string name="widget_pill_label">Now Nudge (Píldora)</string>
+    <string name="widget_card_desc">Sugerencias contextuales inteligentes y accesos rápidos a tus datos locales, estilo Galaxy AI.</string>
+    <string name="widget_pill_desc">Barra compacta tipo píldora con sugerencias en vivo y escaneo rápido del portapapeles.</string>
+    <string name="notification_listener_label">Now Nudge — Detector local de mensajes</string>
+    <string name="fgs_channel_name">Píldora flotante Now Nudge</string>
+    <string name="fgs_channel_desc">Muestra la barra flotante contextual cuando el usuario la activa manualmente.</string>
+    <string name="fgs_notif_title">Now Nudge está activo</string>
+    <string name="fgs_notif_text">Píldora flotante lista • Procesamiento 100% local</string>
+    <string name="nudge_empty_title">Listo para sugerir</string>
+    <string name="nudge_empty_subtitle">Copia o selecciona una fecha, dirección, teléfono o código.</string>
+    <string name="tab_home">Inicio</string>
+    <string name="tab_data">Datos</string>
+    <string name="tab_settings">Ajustes</string>
+</resources>

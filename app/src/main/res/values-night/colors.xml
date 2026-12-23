@@ -1,0 +1,28 @@
+<resources>
+    <!-- One UI Dark Surfaces -->
+    <color name="bg_screen">#090C12</color>
+    <color name="bg_card">#141924</color>
+    <color name="bg_card_elevated">#1C2333</color>
+    <color name="bg_chip">#1E2942</color>
+    <color name="bg_pill_nav">#161C29</color>
+    <color name="stroke_subtle">#24FFFFFF</color>
+
+    <!-- Text -->
+    <color name="text_primary">#F4F7FB</color>
+    <color name="text_secondary">#A1ADC2</color>
+    <color name="text_tertiary">#6F7C94</color>
+    <color name="text_on_accent">#FFFFFF</color>
+
+    <!-- Widget Adaptive Dark -->
+    <color name="widget_bg">#EB0F1420</color>
+    <color name="widget_bg_inner">#CC1B2233</color>
+    <color name="widget_chip_bg">#2E3B82F6</color>
+    <color name="widget_chip_text">#9CC2FF</color>
+    <color name="widget_stroke">#667C9BFF</color>
+    <color name="widget_text_primary">#F8FAFC</color>
+    <color name="widget_text_secondary">#AAB6CC</color>
+
+    <color name="ai_soft_tint">#283B82F6</color>
+    <color name="ai_border">#6B7C9BFF</color>
+    <color name="scrim_dim">#A6000000</color>
+</resources>

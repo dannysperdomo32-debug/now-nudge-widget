@@ -1,0 +1,68 @@
+name: Build Now Nudge APK
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Ensure Android SDK 35 is installed
+        run: |
+          SDKMANAGER=$(command -v sdkmanager || ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -n 1)
+          yes | "$SDKMANAGER" --licenses >/dev/null || true
+          "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
+
+      - name: Build Release APK (debug-signed for direct install)
+        run: ./gradlew assembleRelease --stacktrace
+
+      - name: Upload NowNudge APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NowNudge-v1.0.0-apk
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish APK to GitHub Release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk NowNudge-v1.0.0.apk
+          gh release delete v1.0.0 --cleanup-tag --yes || true
+          gh release create v1.0.0 NowNudge-v1.0.0.apk \
+            --target "${{ github.sha }}" \
+            --title "Now Nudge Widget v1.0.0" \
+            --notes "Descarga directa: toca **NowNudge-v1.0.0.apk** aquí abajo en **Assets** para instalar en Android 8.0+ (minSdk 26, targetSdk 35).
+
+          Incluye:
+          - Widgets de pantalla de inicio **Tarjeta 4×2** redimensionable y **Píldora 4×1** compacta (modo claro/oscuro automático).
+          - Motor contextual **100% local en español** (fechas → Calendario, direcciones → Maps, teléfonos → Llamar/WhatsApp, correos, enlaces, códigos OTP y solicitudes de datos personales).
+          - Acción de texto seleccionado (\`PROCESS_TEXT\`), Compartir (\`SEND\`), analizador de portapapeles y mosaico en Ajustes rápidos.
+          - Opcionales: detector de notificaciones locales y píldora flotante arrastrable.
+          - **Sin permiso de Internet.**
+
+          > **Nota (Android 13+ / One UI):** si activas la detección automática de notificaciones tras instalar el APK manualmente, primero habilita **Permitir ajustes restringidos** en *Ajustes → Aplicaciones → Now Nudge → ⋮*."
